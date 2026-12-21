@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Newton : solution approchée de F1(x)=0 à partir de x0 avec la précision eps.&#xa;F1(x) = x^3 - 3x^2 + 2.4 : hauteur immergée x (en m) d'une sphère de rayon 1 m et de densité 0.6." courant="DEBUT_ALGORITHME" />
+    <extension extnom="inactif"/>
+    <fonction fctcode="pow(x,3)-3*pow(x,2)+2.4" fctetat="actif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="x0 EST_DU_TYPE NOMBRE" code="1#NOMBRE#x0" />
+        <item algoitem="x EST_DU_TYPE NOMBRE" code="1#NOMBRE#x" />
+        <item algoitem="d EST_DU_TYPE NOMBRE" code="1#NOMBRE#d" />
+        <item algoitem="ecart EST_DU_TYPE NOMBRE" code="1#NOMBRE#ecart" />
+        <item algoitem="eps EST_DU_TYPE NOMBRE" code="1#NOMBRE#eps" />
+        <item algoitem="n EST_DU_TYPE NOMBRE" code="1#NOMBRE#n" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="LIRE x0" code="2#x0#pasliste" />
+        <item algoitem="LIRE eps" code="2#eps#pasliste" />
+        <item algoitem="x PREND_LA_VALEUR x0" code="5#x#x0#pasliste" />
+        <item algoitem="n PREND_LA_VALEUR 0" code="5#n#0#pasliste" />
+        <item algoitem="ecart PREND_LA_VALEUR eps+1" code="5#ecart#eps+1#pasliste" />
+        <item algoitem="TANT_QUE (ecart&gt;eps) FAIRE" code="15#ecart&gt;eps" >
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+            <item algoitem="//d est la dérivée de F1 en x : 3x^2 - 6x" code="19#d est la dérivée de F1 en x : 3x^2 - 6x" />
+            <item algoitem="d PREND_LA_VALEUR 3*pow(x,2)-6*x" code="5#d#3*pow(x,2)-6*x#pasliste" />
+            <item algoitem="ecart PREND_LA_VALEUR abs(F1(x)/d)" code="5#ecart#abs(F1(x)/d)#pasliste" />
+            <item algoitem="x PREND_LA_VALEUR x-F1(x)/d" code="5#x#x-F1(x)/d#pasliste" />
+            <item algoitem="n PREND_LA_VALEUR n+1" code="5#n#n+1#pasliste" />
+            <item algoitem="AFFICHER &quot;x&quot;" code="4#x#0" />
+            <item algoitem="AFFICHER n" code="3#n#0#pasliste" />
+            <item algoitem="AFFICHER &quot; = &quot;" code="4# = #0" />
+            <item algoitem="AFFICHER* x" code="3#x#1#pasliste" />
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+        </item>
+        <item algoitem="AFFICHER &quot;Solution approchée : &quot;" code="4#Solution approchée : #0" />
+        <item algoitem="AFFICHER* x" code="3#x#1#pasliste" />
+        <item algoitem="AFFICHER &quot;Nombre d'itérations : &quot;" code="4#Nombre d'itérations : #0" />
+        <item algoitem="AFFICHER* n" code="3#n#1#pasliste" />
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
