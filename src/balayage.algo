@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Balayage : recherche d'un intervalle contenant la solution de F1(x)=0 sur [0;2].&#xa;F1(x) = x^3 - 3x^2 + 2.4 : hauteur immergée x (en m) d'une sphère de rayon 1 m et de densité 0.6." courant="DEBUT_ALGORITHME" />
+    <extension extnom="inactif"/>
+    <fonction fctcode="pow(x,3)-3*pow(x,2)+2.4" fctetat="actif" />
+    <repere repetat="actif" repcode="0#2#-2#3#0.5#1" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="x EST_DU_TYPE NOMBRE" code="1#NOMBRE#x" />
+        <item algoitem="pas EST_DU_TYPE NOMBRE" code="1#NOMBRE#pas" />
+        <item algoitem="trouve EST_DU_TYPE NOMBRE" code="1#NOMBRE#trouve" />
+        <item algoitem="a EST_DU_TYPE NOMBRE" code="1#NOMBRE#a" />
+        <item algoitem="b EST_DU_TYPE NOMBRE" code="1#NOMBRE#b" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="//On avance par pas de 0.1 jusqu'au changement de signe de F1" code="19#On avance par pas de 0.1 jusqu'au changement de signe de F1" />
+        <item algoitem="pas PREND_LA_VALEUR 0.1" code="5#pas#0.1#pasliste" />
+        <item algoitem="x PREND_LA_VALEUR 0" code="5#x#0#pasliste" />
+        <item algoitem="trouve PREND_LA_VALEUR 0" code="5#trouve#0#pasliste" />
+        <item algoitem="TANT_QUE (x&lt;2-pas/2) FAIRE" code="15#x&lt;2-pas/2" >
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+            <item algoitem="TRACER_SEGMENT (x,F1(x))-&gt;(x+pas,F1(x+pas))" code="51#x#F1(x)#x+pas#F1(x+pas)#Rouge" />
+            <item algoitem="SI (trouve==0 ET F1(x)*F1(x+pas)&lt;=0) ALORS" code="6#trouve==0 ET F1(x)*F1(x+pas)&lt;=0" >
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="a PREND_LA_VALEUR x" code="5#a#x#pasliste" />
+                <item algoitem="b PREND_LA_VALEUR x+pas" code="5#b#x+pas#pasliste" />
+                <item algoitem="trouve PREND_LA_VALEUR 1" code="5#trouve#1#pasliste" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+            </item>
+            <item algoitem="x PREND_LA_VALEUR x+pas" code="5#x#x+pas#pasliste" />
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+        </item>
+        <item algoitem="SI (trouve==1) ALORS" code="6#trouve==1" >
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem="AFFICHER &quot;Changement de signe entre &quot;" code="4#Changement de signe entre #0" />
+            <item algoitem="AFFICHER a" code="3#a#0#pasliste" />
+            <item algoitem="AFFICHER &quot; et &quot;" code="4# et #0" />
+            <item algoitem="AFFICHER* b" code="3#b#1#pasliste" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon" >
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem="AFFICHER* &quot;Aucun changement de signe sur [0;2]&quot;" code="4#Aucun changement de signe sur [0;2]#1" />
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
