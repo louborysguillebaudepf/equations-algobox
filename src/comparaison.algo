@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Comparaison du nombre d'itérations de la dichotomie (sur [1;2]) et de Newton (x0=1) pour eps = 10^-1 à 10^-8.&#xa;F1(x) = x^3 - 3x^2 + 2.4 : hauteur immergée x (en m) d'une sphère de rayon 1 m et de densité 0.6." courant="DEBUT_ALGORITHME" />
+    <extension extnom="inactif"/>
+    <fonction fctcode="pow(x,3)-3*pow(x,2)+2.4" fctetat="actif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="k EST_DU_TYPE NOMBRE" code="1#NOMBRE#k" />
+        <item algoitem="eps EST_DU_TYPE NOMBRE" code="1#NOMBRE#eps" />
+        <item algoitem="a EST_DU_TYPE NOMBRE" code="1#NOMBRE#a" />
+        <item algoitem="b EST_DU_TYPE NOMBRE" code="1#NOMBRE#b" />
+        <item algoitem="m EST_DU_TYPE NOMBRE" code="1#NOMBRE#m" />
+        <item algoitem="x EST_DU_TYPE NOMBRE" code="1#NOMBRE#x" />
+        <item algoitem="d EST_DU_TYPE NOMBRE" code="1#NOMBRE#d" />
+        <item algoitem="ecart EST_DU_TYPE NOMBRE" code="1#NOMBRE#ecart" />
+        <item algoitem="nd EST_DU_TYPE NOMBRE" code="1#NOMBRE#nd" />
+        <item algoitem="nn EST_DU_TYPE NOMBRE" code="1#NOMBRE#nn" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="AFFICHER* &quot;eps | dichotomie | Newton&quot;" code="4#eps | dichotomie | Newton#1" />
+        <item algoitem="POUR k ALLANT_DE 1 A 8" code="12#k#1#8" >
+            <item algoitem="DEBUT_POUR" code="13#debutpour" />
+            <item algoitem="eps PREND_LA_VALEUR pow(10,-k)" code="5#eps#pow(10,-k)#pasliste" />
+            <item algoitem="//Dichotomie sur [1;2]" code="19#Dichotomie sur [1;2]" />
+            <item algoitem="a PREND_LA_VALEUR 1" code="5#a#1#pasliste" />
+            <item algoitem="b PREND_LA_VALEUR 2" code="5#b#2#pasliste" />
+            <item algoitem="nd PREND_LA_VALEUR 0" code="5#nd#0#pasliste" />
+            <item algoitem="TANT_QUE (b-a&gt;eps) FAIRE" code="15#b-a&gt;eps" >
+                <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+                <item algoitem="m PREND_LA_VALEUR (a+b)/2" code="5#m#(a+b)/2#pasliste" />
+                <item algoitem="SI (F1(a)*F1(m)&lt;=0) ALORS" code="6#F1(a)*F1(m)&lt;=0" >
+                    <item algoitem="DEBUT_SI" code="7#debutsi" />
+                    <item algoitem="b PREND_LA_VALEUR m" code="5#b#m#pasliste" />
+                    <item algoitem="FIN_SI" code="8#finsi" />
+                    <item algoitem="SINON" code="9#sinon" >
+                        <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                        <item algoitem="a PREND_LA_VALEUR m" code="5#a#m#pasliste" />
+                        <item algoitem="FIN_SINON" code="11#finsinon" />
+                    </item>
+                </item>
+                <item algoitem="nd PREND_LA_VALEUR nd+1" code="5#nd#nd+1#pasliste" />
+                <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+            </item>
+            <item algoitem="//Newton à partir de x0 = 1" code="19#Newton à partir de x0 = 1" />
+            <item algoitem="x PREND_LA_VALEUR 1" code="5#x#1#pasliste" />
+            <item algoitem="nn PREND_LA_VALEUR 0" code="5#nn#0#pasliste" />
+            <item algoitem="ecart PREND_LA_VALEUR eps+1" code="5#ecart#eps+1#pasliste" />
+            <item algoitem="TANT_QUE (ecart&gt;eps) FAIRE" code="15#ecart&gt;eps" >
+                <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+                <item algoitem="d PREND_LA_VALEUR 3*pow(x,2)-6*x" code="5#d#3*pow(x,2)-6*x#pasliste" />
+                <item algoitem="ecart PREND_LA_VALEUR abs(F1(x)/d)" code="5#ecart#abs(F1(x)/d)#pasliste" />
+                <item algoitem="x PREND_LA_VALEUR x-F1(x)/d" code="5#x#x-F1(x)/d#pasliste" />
+                <item algoitem="nn PREND_LA_VALEUR nn+1" code="5#nn#nn+1#pasliste" />
+                <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+            </item>
+            <item algoitem="AFFICHER eps" code="3#eps#0#pasliste" />
+            <item algoitem="AFFICHER &quot; | &quot;" code="4# | #0" />
+            <item algoitem="AFFICHER nd" code="3#nd#0#pasliste" />
+            <item algoitem="AFFICHER &quot; | &quot;" code="4# | #0" />
+            <item algoitem="AFFICHER* nn" code="3#nn#1#pasliste" />
+            <item algoitem="FIN_POUR" code="14#finpour" />
+        </item>
+        <item algoitem="AFFICHER &quot;Dichotomie : &quot;" code="4#Dichotomie : #0" />
+        <item algoitem="AFFICHER* m" code="3#m#1#pasliste" />
+        <item algoitem="AFFICHER &quot;Newton : &quot;" code="4#Newton : #0" />
+        <item algoitem="AFFICHER* x" code="3#x#1#pasliste" />
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
