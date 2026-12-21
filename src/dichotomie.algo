@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Dichotomie : solution approchée de F1(x)=0 sur [a;b] avec la précision eps.&#xa;F1(x) = x^3 - 3x^2 + 2.4 : hauteur immergée x (en m) d'une sphère de rayon 1 m et de densité 0.6." courant="DEBUT_ALGORITHME" />
+    <extension extnom="inactif"/>
+    <fonction fctcode="pow(x,3)-3*pow(x,2)+2.4" fctetat="actif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="a EST_DU_TYPE NOMBRE" code="1#NOMBRE#a" />
+        <item algoitem="b EST_DU_TYPE NOMBRE" code="1#NOMBRE#b" />
+        <item algoitem="m EST_DU_TYPE NOMBRE" code="1#NOMBRE#m" />
+        <item algoitem="eps EST_DU_TYPE NOMBRE" code="1#NOMBRE#eps" />
+        <item algoitem="n EST_DU_TYPE NOMBRE" code="1#NOMBRE#n" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="LIRE a" code="2#a#pasliste" />
+        <item algoitem="LIRE b" code="2#b#pasliste" />
+        <item algoitem="LIRE eps" code="2#eps#pasliste" />
+        <item algoitem="n PREND_LA_VALEUR 0" code="5#n#0#pasliste" />
+        <item algoitem="//La méthode exige un changement de signe sur [a;b]" code="19#La méthode exige un changement de signe sur [a;b]" />
+        <item algoitem="SI (F1(a)*F1(b)&gt;0) ALORS" code="6#F1(a)*F1(b)&gt;0" >
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem="AFFICHER* &quot;Erreur : F1(a) et F1(b) sont de même signe&quot;" code="4#Erreur : F1(a) et F1(b) sont de même signe#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon" >
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem="TANT_QUE (b-a&gt;eps) FAIRE" code="15#b-a&gt;eps" >
+                    <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+                    <item algoitem="m PREND_LA_VALEUR (a+b)/2" code="5#m#(a+b)/2#pasliste" />
+                    <item algoitem="SI (F1(a)*F1(m)&lt;=0) ALORS" code="6#F1(a)*F1(m)&lt;=0" >
+                        <item algoitem="DEBUT_SI" code="7#debutsi" />
+                        <item algoitem="b PREND_LA_VALEUR m" code="5#b#m#pasliste" />
+                        <item algoitem="FIN_SI" code="8#finsi" />
+                        <item algoitem="SINON" code="9#sinon" >
+                            <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                            <item algoitem="a PREND_LA_VALEUR m" code="5#a#m#pasliste" />
+                            <item algoitem="FIN_SINON" code="11#finsinon" />
+                        </item>
+                    </item>
+                    <item algoitem="n PREND_LA_VALEUR n+1" code="5#n#n+1#pasliste" />
+                    <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+                </item>
+                <item algoitem="m PREND_LA_VALEUR (a+b)/2" code="5#m#(a+b)/2#pasliste" />
+                <item algoitem="AFFICHER &quot;Solution approchée : &quot;" code="4#Solution approchée : #0" />
+                <item algoitem="AFFICHER* m" code="3#m#1#pasliste" />
+                <item algoitem="AFFICHER &quot;Nombre d'itérations : &quot;" code="4#Nombre d'itérations : #0" />
+                <item algoitem="AFFICHER* n" code="3#n#1#pasliste" />
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
